@@ -44,6 +44,7 @@ group :development do
 end
 
 group :test do
-  gem 'capybara'
+  # Chrome 158対応（teamcapybara/capybara#2865）。次のリリースが出たら外す
+  gem 'capybara', github: 'teamcapybara/capybara', ref: '2171fc39b83c8711bd7d9db84785e729f4c5f466'
   gem 'selenium-webdriver'
 end
