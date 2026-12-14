@@ -3,7 +3,7 @@
 source 'https://rubygems.org'
 git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 
-ruby '3.4.7'
+ruby '3.4.13'
 
 gem 'bigdecimal'
 gem 'bootsnap', require: false
@@ -17,7 +17,7 @@ gem 'meta-tags'
 gem 'mutex_m'
 gem 'pg'
 gem 'puma'
-gem 'rails', '7.2.3.2'
+gem 'rails', '7.2.4'
 gem 'slim-rails'
 gem 'sprockets-rails'
 gem 'stimulus-rails'
@@ -44,6 +44,7 @@ group :development do
 end
 
 group :test do
-  gem 'capybara'
+  # Chrome 158対応（teamcapybara/capybara#2865）。次のリリースが出たら外す
+  gem 'capybara', github: 'teamcapybara/capybara', ref: '2171fc39b83c8711bd7d9db84785e729f4c5f466'
   gem 'selenium-webdriver'
 end
